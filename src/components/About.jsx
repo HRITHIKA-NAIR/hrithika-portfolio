@@ -1,32 +1,41 @@
 import React from 'react'
 
+// ─────────────────────────────────────────────────────────────
+// Import your 3D PNG icons from src/assets/categories/
+// ─────────────────────────────────────────────────────────────
+import gameDevIcon    from '../assets/categories/game-dev.png'
+import frontendIcon   from '../assets/categories/frontend.png'
+import webDevIcon     from '../assets/categories/web-dev.png'
+import appDevIcon     from '../assets/categories/app-dev.png'
+import cyberIcon      from '../assets/categories/cybersecurity.png'
+
 const categories = [
   {
-    icon: '/images/categories/game-dev.png',
+    icon: gameDevIcon,
     title: 'Game Developer',
     desc: 'Unity, C#, Unreal Engine, PyGame',
     color: '#7c3aed',
   },
   {
-    icon: '/images/categories/frontend.png',
+    icon: frontendIcon,
     title: 'Frontend Developer',
     desc: 'React, JavaScript, HTML, CSS/SCSS',
     color: '#06b6d4',
   },
   {
-    icon: '/images/categories/web-dev.png',
+    icon: webDevIcon,
     title: 'Web Developer',
     desc: 'Bootstrap, Phaser, Responsive Design',
     color: '#7c3aed',
   },
   {
-    icon: '/images/categories/app-dev.png',
+    icon: appDevIcon,
     title: 'App Developer',
     desc: 'Flutter, Dart, Android Studio',
     color: '#06b6d4',
   },
   {
-    icon: '/images/categories/cybersecurity.png',
+    icon: cyberIcon,
     title: 'Cybersecurity',
     desc: 'Cisco IT Essentials, Cybersecurity Foundations',
     color: '#7c3aed',
@@ -56,7 +65,7 @@ function CategoryCard({ cat }) {
         gap: '14px',
       }}
     >
-      {/* Icon container — pops out on hover */}
+      {/* Icon — pops out on hover */}
       <div style={{
         width: '80px',
         height: '80px',
@@ -70,38 +79,15 @@ function CategoryCard({ cat }) {
         <img
           src={cat.icon}
           alt={cat.title}
-          style={{
-            width: '72px',
-            height: '72px',
-            objectFit: 'contain',
-          }}
-          onError={e => {
-            // Fallback emoji if image missing
-            e.target.style.display = 'none'
-            e.target.nextSibling.style.display = 'flex'
-          }}
+          style={{ width: '72px', height: '72px', objectFit: 'contain' }}
         />
-        {/* Fallback if no image yet */}
-        <div style={{
-          display: 'none',
-          width: '72px',
-          height: '72px',
-          fontSize: '2.4rem',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
-          {cat.title === 'Game Developer' ? '🎮' :
-           cat.title === 'Frontend Developer' ? '💻' :
-           cat.title === 'Web Developer' ? '🌐' :
-           cat.title === 'App Developer' ? '📱' : '🔐'}
-        </div>
       </div>
 
       <h3 style={{
         fontFamily: 'var(--font-display)',
         fontWeight: 700,
         fontSize: '0.95rem',
-        color: hovered ? 'var(--text-primary)' : 'var(--text-primary)',
+        color: 'var(--text-primary)',
         lineHeight: 1.3,
       }}>
         {cat.title}

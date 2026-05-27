@@ -1,5 +1,33 @@
+// ─────────────────────────────────────────────────────────────
+// projects.js  —  all images imported from src/assets/projects/
+// Add your image file to src/assets/projects/ then import it here
+// ─────────────────────────────────────────────────────────────
+
+import signalSiegeImg   from '../assets/projects/signal-siege.jpg'
+import lastLaunchImg    from '../assets/projects/last-launch.jpg'
+import classicPongImg   from '../assets/projects/classic-pong.jpg'
+import flappyBirdImg    from '../assets/projects/flappy-bird.jpg'
+import snakeGameImg     from '../assets/projects/snake-game.jpg'
+import wordGuessImg     from '../assets/projects/word-guess.jpg'
+import cyberpunkImg     from '../assets/projects/cyberpunk.jpg'
+//import retroarcadeImg   from '../assets/projects/retroarcade.jpg'
+//import skyrouteImg      from '../assets/projects/skyroute.jpg'
+//import bookconnectImg   from '../assets/projects/bookconnect.jpg'
+//import senseguideImg    from '../assets/projects/senseguide.jpg'
+import hackathonImg     from '../assets/projects/hackathon-poster.jpg'
+import codeoffImg       from '../assets/projects/codeoff-poster.jpg'
+import ramadanImg       from '../assets/projects/ramadan-poster.jpg'
+import electroImg       from '../assets/projects/electro-poster.jpg'
+import flutterfloweImg  from '../assets/projects/flutterflow-poster.jpg'
+
+// Temporary placeholders for missing images — remove these lines when you add the real files
+const retroarcadeImg  = ''
+const skyrouteImg     = ''
+const bookconnectImg  = ''
+const senseguideImg   = ''
+
 export const projects = [
-  // ── GAME DEV ──────────────────────────────────────────
+  // ── GAME DEV ──────────────────────────────────────────────
   {
     id: 1,
     title: "SIGNAL SIEGE",
@@ -8,7 +36,7 @@ export const projects = [
     tags: ["Unity", "C#", "Game Design"],
     description:
       "A real-time battle game prototype featuring player movement, combat mechanics, health systems, enemy AI behavior, collision detection, and full scene management.",
-    image: "/images/projects/signal-siege.jpg",
+    image: signalSiegeImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: null,
     highlight: true,
@@ -21,7 +49,7 @@ export const projects = [
     tags: ["Unity", "C#", "NPC AI", "3D Design"],
     description:
       "A 3D sci-fi escape game with checkpoint-based level progression, NPC patrol AI, environmental hazards, a countdown timer system, and multiple endings driven by player decisions.",
-    image: "/images/projects/last-launch.jpg",
+    image: lastLaunchImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: "https://khadijah-syed.itch.io/f21gp-thelastlaunch-pg-group-2?secret=BYr21efWcog2HV4OFnpQiu760w",
     highlight: true,
@@ -34,7 +62,7 @@ export const projects = [
     tags: ["Python", "PyGame"],
     description:
       "A faithful recreation of the classic Pong arcade game built with Python and PyGame, featuring two-player controls and score tracking.",
-    image: "/images/projects/classic-pong.jpg",
+    image: classicPongImg,
     github: "https://github.com/HRITHIKA-NAIR/Classic_Pong",
     live: null,
     highlight: false,
@@ -47,7 +75,7 @@ export const projects = [
     tags: ["Python", "PyGame"],
     description:
       "A Flappy Bird clone built in Python using PyGame, featuring procedurally generated pipes, collision detection, and a score system.",
-    image: "/images/projects/flappy-bird.jpg",
+    image: flappyBirdImg,
     github: "https://github.com/HRITHIKA-NAIR/Flappy_Bird_Clone",
     live: null,
     highlight: false,
@@ -60,7 +88,7 @@ export const projects = [
     tags: ["Python", "PyGame"],
     description:
       "A classic Snake game built with Python and PyGame, featuring growing snake mechanics, randomised apple spawning, and game-over detection.",
-    image: "/images/projects/snake-game.jpg",
+    image: snakeGameImg,
     github: "https://github.com/HRITHIKA-NAIR/Apple-and-Snake-Game",
     live: null,
     highlight: false,
@@ -73,12 +101,12 @@ export const projects = [
     tags: ["Python"],
     description:
       "A terminal-based word guessing game built in Python where players guess a hidden word letter by letter with limited attempts.",
-    image: "/images/projects/word-guess.jpg",
+    image: wordGuessImg,
     github: "https://github.com/HRITHIKA-NAIR/Build-a-Word-Guessing-Game-with-Python",
     live: null,
     highlight: false,
   },
-  // ── OTHER PROJECTS ────────────────────────────────────
+  // ── OTHER PROJECTS ─────────────────────────────────────────
   {
     id: 7,
     title: "Cyberpunk Wizardry Diorama",
@@ -87,7 +115,7 @@ export const projects = [
     tags: ["Blender", "Unreal Engine", "WebGPU"],
     description:
       "A 3D interactive environment built with Blender for modelling, Unreal Engine for animation, and WebGPU for real-time browser interaction.",
-    image: "/images/projects/cyberpunk.jpg",
+    image: cyberpunkImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: null,
     highlight: false,
@@ -100,7 +128,7 @@ export const projects = [
     tags: ["C#", "Windows Forms", "Visual Studio"],
     description:
       "A functional web browser built using C# in a Windows Forms App within Visual Studio — demonstrating desktop application development fundamentals.",
-    image: "/images/projects/retroarcade.jpg",
+    image: retroarcadeImg,
     github: "https://github.com/HRITHIKA-NAIR/RetroArcadeBrowser",
     live: null,
     highlight: false,
@@ -113,7 +141,7 @@ export const projects = [
     tags: ["Java", "javax", "UI"],
     description:
       "A desktop flight booking system built in Java using javax for the UI, allowing users to search, book, and manage flight reservations.",
-    image: "/images/projects/skyroute.jpg",
+    image: skyrouteImg,
     github: "https://github.com/HRITHIKA-NAIR/SKYROUTE---Flight-booking-system",
     live: null,
     highlight: false,
@@ -126,7 +154,7 @@ export const projects = [
     tags: ["Flutter", "Dart", "Mobile"],
     description:
       "A mobile application enabling users to borrow, lend, and discover books within a community — built with Flutter and Dart for cross-platform support.",
-    image: "/images/projects/bookconnect.jpg",
+    image: bookconnectImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: null,
     highlight: false,
@@ -139,11 +167,12 @@ export const projects = [
     tags: ["IoT", "Sensors", "Python", "GPS"],
     description:
       "A wearable system using sensors, camera, GPS and RTC to enable real-time obstacle detection and audio feedback — improving mobility and safety for visually impaired users.",
-    image: "/images/projects/senseguide.jpg",
+    image: senseguideImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: null,
     highlight: false,
   },
+  // ── GRAPHIC DESIGN ─────────────────────────────────────────
   {
     id: 12,
     title: "Google Solution Challenge Hackathon Poster",
@@ -152,7 +181,7 @@ export const projects = [
     tags: ["Adobe Illustrator", "Photoshop", "Poster Design"],
     description:
       "Event poster designed for the Manipal Academy Google Solution Challenge Hackathon, featuring bold typography, GDSC branding, and a high-contrast illustrated composition.",
-    image: "/images/projects/hackathon-poster.jpg",
+    image: hackathonImg,
     github: null,
     live: null,
     highlight: false,
@@ -165,7 +194,7 @@ export const projects = [
     tags: ["Adobe Illustrator", "Photoshop", "Poster Design"],
     description:
       "Promotional poster for the Manipal Dubai Code-Off competition. Dark tech aesthetic with hexagonal programming language icons and bold typographic hierarchy.",
-    image: "/images/projects/codeoff-poster.jpg",
+    image: codeoffImg,
     github: null,
     live: null,
     highlight: false,
@@ -178,7 +207,7 @@ export const projects = [
     tags: ["Adobe Illustrator", "Photoshop", "Digital Illustration"],
     description:
       "A festive Ramadan Kareem digital illustration featuring a crescent moon, mosque silhouette, hanging stars, and warm golden typography on a deep navy background.",
-    image: "/images/projects/ramadan-poster.jpg",
+    image: ramadanImg,
     github: null,
     live: null,
     highlight: false,
@@ -191,7 +220,7 @@ export const projects = [
     tags: ["Adobe Illustrator", "Photoshop", "Event Design"],
     description:
       "High-energy music festival poster with a neon purple palette, retro grid aesthetic, skull illustration with headphones, and glitch-style typography.",
-    image: "/images/projects/electro-poster.jpg",
+    image: electroImg,
     github: null,
     live: null,
     highlight: false,
@@ -204,7 +233,7 @@ export const projects = [
     tags: ["Adobe Illustrator", "Photoshop", "Poster Design"],
     description:
       "Hackathon promotional poster for the GDSC FlutterFlow App challenge at Manipal Dubai. Travel theme with Flutter branding, dynamic layout, and prize highlight typography.",
-    image: "/images/projects/flutterflow-poster.jpg",
+    image: flutterfloweImg,
     github: null,
     live: null,
     highlight: false,

@@ -20,10 +20,7 @@ export default function Projects() {
         </div>
 
         {/* GitHub CTA */}
-        <div style={{
-          textAlign: 'center',
-          marginTop: '56px',
-        }}>
+        <div style={{ textAlign: 'center', marginTop: '56px' }}>
           <p style={{
             fontFamily: 'var(--font-body)',
             color: 'var(--text-muted)',
@@ -33,7 +30,7 @@ export default function Projects() {
             Want to see more of my code?
           </p>
           <a
-            href="https://github.com/HRITHIKA-NAIR" // 📌 YOUR GITHUB LINK
+            href="https://github.com/HRITHIKA-NAIR"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline"

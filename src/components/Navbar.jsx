@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react'
 
 const navLinks = [
-  { label: 'About', href: '#about' },
+  { label: 'About',    href: '#about'    },
   { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact',  href: '#contact'  },
 ]
 
+// CV is in public/cv/ — imported as a plain path string, NOT as an asset
+// because we want the browser to trigger a file download, not bundle it
+const CV_PATH = '/hrithika-portfolio/cv/Hrithika Deepu Nair - ATS RESUME.pdf'
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled,  setScrolled]  = useState(false)
+  const [menuOpen,  setMenuOpen]  = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -19,6 +23,19 @@ export default function Navbar() {
   const handleNav = (href) => {
     setMenuOpen(false)
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const cvLinkStyle = {
+    padding: '8px 20px',
+    background: 'var(--accent)',
+    color: 'white',
+    borderRadius: '6px',
+    fontFamily: 'var(--font-body)',
+    fontSize: '0.88rem',
+    fontWeight: 500,
+    textDecoration: 'none',
+    transition: 'background 0.2s ease, transform 0.2s ease',
+    display: 'inline-block',
   }
 
   return (
@@ -36,6 +53,7 @@ export default function Navbar() {
       borderBottom: scrolled ? '1px solid rgba(124,58,237,0.15)' : 'none',
       transition: 'all 0.35s ease',
     }}>
+
       {/* Logo */}
       <span style={{
         fontFamily: 'var(--font-display)',
@@ -48,8 +66,7 @@ export default function Navbar() {
       </span>
 
       {/* Desktop nav */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}
-        className="desktop-nav">
+      <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
         {navLinks.map(link => (
           <button
             key={link.label}
@@ -58,8 +75,7 @@ export default function Navbar() {
               background: 'none', border: 'none', cursor: 'pointer',
               color: 'var(--text-muted)',
               fontFamily: 'var(--font-body)',
-              fontSize: '0.9rem',
-              fontWeight: 500,
+              fontSize: '0.9rem', fontWeight: 500,
               transition: 'color 0.2s ease',
               padding: '4px 0',
             }}
@@ -69,22 +85,11 @@ export default function Navbar() {
             {link.label}
           </button>
         ))}
-        {/* Download CV */}
+
         <a
-          href="/cv/Hrithika Deepu Nair - ATS RESUME.pdf" //PLACE YOUR CV FILE AT public/cv/Hrithika_CV.pdf
-          download
-          style={{
-            padding: '8px 20px',
-            background: 'var(--accent)',
-            color: 'white',
-            borderRadius: '6px',
-            fontFamily: 'var(--font-body)',
-            fontSize: '0.88rem',
-            fontWeight: 500,
-            textDecoration: 'none',
-            transition: 'background 0.2s ease, transform 0.2s ease',
-            display: 'inline-block',
-          }}
+          href={CV_PATH}
+          download="Hrithika Deepu Nair - ATS RESUME.pdf"
+          style={cvLinkStyle}
           onMouseEnter={e => { e.target.style.background = '#6d28d9'; e.target.style.transform = 'translateY(-1px)' }}
           onMouseLeave={e => { e.target.style.background = 'var(--accent)'; e.target.style.transform = 'translateY(0)' }}
         >
@@ -134,8 +139,8 @@ export default function Navbar() {
             </button>
           ))}
           <a
-            href="/cv/Hrithika_CV.pdf"
-            download
+            href={CV_PATH}
+            download="Hrithika Deepu Nair - ATS RESUME.pdf"
             style={{
               padding: '10px 20px',
               background: 'var(--accent)',
