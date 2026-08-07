@@ -1,32 +1,41 @@
 // ─────────────────────────────────────────────────────────────
-// projects.js  —  all images imported from src/assets/projects/
-// Add your image file to src/assets/projects/ then import it here
+// projects.js — import images from src/assets/projects/
+// If you don't have an image yet, comment the import and set
+// the variable to '' as shown at the bottom
 // ─────────────────────────────────────────────────────────────
-
-import signalSiegeImg   from '../assets/projects/signal-siege.jpg'
-import lastLaunchImg    from '../assets/projects/last-launch.jpg'
-import classicPongImg   from '../assets/projects/classic-pong.jpg'
-import flappyBirdImg    from '../assets/projects/flappy-bird.jpg'
-import snakeGameImg     from '../assets/projects/snake-game.jpg'
-import wordGuessImg     from '../assets/projects/word-guess.jpg'
-import cyberpunkImg     from '../assets/projects/cyberpunk.jpg'
-//import retroarcadeImg   from '../assets/projects/retroarcade.jpg'
-//import skyrouteImg      from '../assets/projects/skyroute.jpg'
-//import bookconnectImg   from '../assets/projects/bookconnect.jpg'
-//import senseguideImg    from '../assets/projects/senseguide.jpg'
-import hackathonImg     from '../assets/projects/hackathon-poster.jpg'
-import codeoffImg       from '../assets/projects/codeoff-poster.jpg'
-import ramadanImg       from '../assets/projects/ramadan-poster.jpg'
-import electroImg       from '../assets/projects/electro-poster.jpg'
-import flutterfloweImg  from '../assets/projects/flutterflow-poster.jpg'
-
-// Temporary placeholders for missing images — remove these lines when you add the real files
-const retroarcadeImg  = ''
-const skyrouteImg     = ''
-const bookconnectImg  = ''
-const senseguideImg   = ''
+import llmRlImg        from '../assets/projects/RL-LLM-GAME.jpg'
+import signalSiegeImg  from '../assets/projects/signal-siege.jpg'
+import lastLaunchImg   from '../assets/projects/last-launch.jpg'
+import classicPongImg  from '../assets/projects/classic-pong.jpg'
+import flappyBirdImg   from '../assets/projects/flappy-bird.jpg'
+import snakeGameImg    from '../assets/projects/snake-game.jpg'
+import wordGuessImg    from '../assets/projects/word-guess.jpg'
+import cyberpunkImg    from '../assets/projects/cyberpunk.jpg'
+import hackathonImg    from '../assets/projects/hackathon-poster.jpg'
+import codeoffImg      from '../assets/projects/codeoff-poster.jpg'
+import ramadanImg      from '../assets/projects/ramadan-poster.jpg'
+import electroImg      from '../assets/projects/electro-poster.jpg'
+import flutterfloweImg from '../assets/projects/flutterflow-poster.jpg'
 
 export const projects = [
+  // ── DISSERTATION — PINNED FIRST ───────────────────────────
+  {
+    id: 0,
+    title: "LLM-Guided RL for Adaptive NPC Behaviour",
+    subtitle: "MSc Dissertation · Unity · Python · ML-Agents",
+    category: "AI / Game Dev",
+    tags: [
+      "Reinforcement Learning", "Large Language Models", "Game AI",
+      "Multi-Agent Systems", "Unity", "Python", "C#",
+      "Ollama", "ML-Agents", "Statistical Analysis",
+    ],
+    description:
+      "Investigated LLM-guided strategy selection for RL-based NPC agents; built a shared PPO policy in Unity ML-Agents, integrated Mistral 7B via Ollama for tactical assignment, and validated improved squad performance across 600 combat episodes.",
+    image: llmRlImg,
+    github: "https://github.com/HRITHIKA-NAIR/LLM_RL_NPC_F21MP",
+    live: null,
+    highlight: true,
+  },
   // ── GAME DEV ──────────────────────────────────────────────
   {
     id: 1,
@@ -48,7 +57,7 @@ export const projects = [
     category: "Game Dev",
     tags: ["Unity", "C#", "NPC AI", "3D Design"],
     description:
-      "A 3D sci-fi escape game with checkpoint-based level progression, NPC patrol AI, environmental hazards, a countdown timer system, and multiple endings driven by player decisions.",
+      "A 3D sci-fi escape game with checkpoint-based level progression, NPC patrol AI, environmental hazards, a countdown timer, and multiple endings driven by player decisions.",
     image: lastLaunchImg,
     github: "https://github.com/HRITHIKA-NAIR",
     live: "https://khadijah-syed.itch.io/f21gp-thelastlaunch-pg-group-2?secret=BYr21efWcog2HV4OFnpQiu760w",
@@ -106,7 +115,7 @@ export const projects = [
     live: null,
     highlight: false,
   },
-  // ── OTHER PROJECTS ─────────────────────────────────────────
+  // ── 3D / GRAPHICS ─────────────────────────────────────────
   {
     id: 7,
     title: "Cyberpunk Wizardry Diorama",
@@ -120,61 +129,9 @@ export const projects = [
     live: null,
     highlight: false,
   },
-  {
-    id: 8,
-    title: "RetroArcadeBrowser",
-    subtitle: "Custom Web Browser in C#",
-    category: "Desktop App",
-    tags: ["C#", "Windows Forms", "Visual Studio"],
-    description:
-      "A functional web browser built using C# in a Windows Forms App within Visual Studio — demonstrating desktop application development fundamentals.",
-    image: retroarcadeImg,
-    github: "https://github.com/HRITHIKA-NAIR/RetroArcadeBrowser",
-    live: null,
-    highlight: false,
-  },
-  {
-    id: 9,
-    title: "SKYROUTE",
-    subtitle: "Flight Booking System",
-    category: "Desktop App",
-    tags: ["Java", "javax", "UI"],
-    description:
-      "A desktop flight booking system built in Java using javax for the UI, allowing users to search, book, and manage flight reservations.",
-    image: skyrouteImg,
-    github: "https://github.com/HRITHIKA-NAIR/SKYROUTE---Flight-booking-system",
-    live: null,
-    highlight: false,
-  },
-  {
-    id: 10,
-    title: "BookConnect",
-    subtitle: "Community Book Sharing App",
-    category: "App Dev",
-    tags: ["Flutter", "Dart", "Mobile"],
-    description:
-      "A mobile application enabling users to borrow, lend, and discover books within a community — built with Flutter and Dart for cross-platform support.",
-    image: bookconnectImg,
-    github: "https://github.com/HRITHIKA-NAIR",
-    live: null,
-    highlight: false,
-  },
-  {
-    id: 11,
-    title: "SenseGuide",
-    subtitle: "Assistive Wearable for the Visually Impaired",
-    category: "IoT",
-    tags: ["IoT", "Sensors", "Python", "GPS"],
-    description:
-      "A wearable system using sensors, camera, GPS and RTC to enable real-time obstacle detection and audio feedback — improving mobility and safety for visually impaired users.",
-    image: senseguideImg,
-    github: "https://github.com/HRITHIKA-NAIR",
-    live: null,
-    highlight: false,
-  },
   // ── GRAPHIC DESIGN ─────────────────────────────────────────
   {
-    id: 12,
+    id: 8,
     title: "Google Solution Challenge Hackathon Poster",
     subtitle: "Graphic Design — Adobe Illustrator / Photoshop",
     category: "Graphic Design",
@@ -187,7 +144,7 @@ export const projects = [
     highlight: false,
   },
   {
-    id: 13,
+    id: 9,
     title: "Code-Off: Learn, Code, Conquer",
     subtitle: "Graphic Design — Adobe Illustrator / Photoshop",
     category: "Graphic Design",
@@ -200,7 +157,7 @@ export const projects = [
     highlight: false,
   },
   {
-    id: 14,
+    id: 10,
     title: "Ramadan Kareem Greeting",
     subtitle: "Graphic Design — Adobe Illustrator / Photoshop",
     category: "Graphic Design",
@@ -213,7 +170,7 @@ export const projects = [
     highlight: false,
   },
   {
-    id: 15,
+    id: 11,
     title: "Electro Festival Poster",
     subtitle: "Graphic Design — Adobe Illustrator / Photoshop",
     category: "Graphic Design",
@@ -226,7 +183,7 @@ export const projects = [
     highlight: false,
   },
   {
-    id: 16,
+    id: 12,
     title: "GDSC FlutterFlow App Hackathon",
     subtitle: "Graphic Design — Adobe Illustrator / Photoshop",
     category: "Graphic Design",

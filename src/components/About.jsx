@@ -1,45 +1,18 @@
 import React from 'react'
+import { FloatingOrb, FloatingDiamond, FloatingGrid } from './SvgDecorations'
 
-// ─────────────────────────────────────────────────────────────
-// Import your 3D PNG icons from src/assets/categories/
-// ─────────────────────────────────────────────────────────────
-import gameDevIcon    from '../assets/categories/game-dev.png'
-import frontendIcon   from '../assets/categories/frontend.png'
-import webDevIcon     from '../assets/categories/web-dev.png'
-import appDevIcon     from '../assets/categories/app-dev.png'
-import cyberIcon      from '../assets/categories/cybersecurity.png'
+import gameDevIcon  from '../assets/categories/game-dev.png'
+import frontendIcon from '../assets/categories/frontend.png'
+import webDevIcon   from '../assets/categories/web-dev.png'
+import appDevIcon   from '../assets/categories/app-dev.png'
+import cyberIcon    from '../assets/categories/cybersecurity.png'
 
 const categories = [
-  {
-    icon: gameDevIcon,
-    title: 'Game Developer',
-    desc: 'Unity, C#, Unreal Engine, PyGame',
-    color: '#7c3aed',
-  },
-  {
-    icon: frontendIcon,
-    title: 'Frontend Developer',
-    desc: 'React, JavaScript, HTML, CSS/SCSS',
-    color: '#06b6d4',
-  },
-  {
-    icon: webDevIcon,
-    title: 'Web Developer',
-    desc: 'Bootstrap, Phaser, Responsive Design',
-    color: '#7c3aed',
-  },
-  {
-    icon: appDevIcon,
-    title: 'App Developer',
-    desc: 'Flutter, Dart, Android Studio',
-    color: '#06b6d4',
-  },
-  {
-    icon: cyberIcon,
-    title: 'Cybersecurity',
-    desc: 'Cisco IT Essentials, Cybersecurity Foundations',
-    color: '#7c3aed',
-  },
+  { icon: gameDevIcon,  title: 'Game Developer',    desc: 'Unity, C#, Unreal Engine, PyGame',           color: '#7c3aed' },
+  { icon: frontendIcon, title: 'Frontend Developer', desc: 'React, JavaScript, HTML, CSS/SCSS',           color: '#06b6d4' },
+  { icon: webDevIcon,   title: 'Web Developer',      desc: 'Bootstrap, Phaser, Responsive Design',        color: '#7c3aed' },
+  { icon: appDevIcon,   title: 'App Developer',      desc: 'Flutter, Dart, Android Studio',               color: '#06b6d4' },
+  { icon: cyberIcon,    title: 'Cybersecurity',      desc: 'Cisco IT Essentials, Cybersecurity Foundations', color: '#7c3aed' },
 ]
 
 function CategoryCard({ cat }) {
@@ -65,40 +38,19 @@ function CategoryCard({ cat }) {
         gap: '14px',
       }}
     >
-      {/* Icon — pops out on hover */}
       <div style={{
-        width: '80px',
-        height: '80px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: '80px', height: '80px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
         transition: 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
         transform: hovered ? 'translateY(-10px) scale(1.18)' : 'translateY(0) scale(1)',
         filter: hovered ? `drop-shadow(0 12px 20px ${cat.color}88)` : 'none',
       }}>
-        <img
-          src={cat.icon}
-          alt={cat.title}
-          style={{ width: '72px', height: '72px', objectFit: 'contain' }}
-        />
+        <img src={cat.icon} alt={cat.title} style={{ width: '72px', height: '72px', objectFit: 'contain' }} />
       </div>
-
-      <h3 style={{
-        fontFamily: 'var(--font-display)',
-        fontWeight: 700,
-        fontSize: '0.95rem',
-        color: 'var(--text-primary)',
-        lineHeight: 1.3,
-      }}>
+      <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', lineHeight: 1.3 }}>
         {cat.title}
       </h3>
-
-      <p style={{
-        fontFamily: 'var(--font-body)',
-        fontSize: '0.8rem',
-        color: 'var(--text-muted)',
-        lineHeight: 1.5,
-      }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
         {cat.desc}
       </p>
     </div>
@@ -107,8 +59,14 @@ function CategoryCard({ cat }) {
 
 export default function About() {
   return (
-    <section id="about" style={{ padding: '100px 5%' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+    <section id="about" style={{ padding: '100px 5%', position: 'relative', overflow: 'hidden' }}>
+
+      {/* Floating SVG decorations — positioned relative to this section */}
+      <FloatingOrb     size={160} top="5%"  right="2%"  opacity={0.13} delay="0s" />
+      <FloatingDiamond size={90}  top="60%" left="1%"   opacity={0.18} delay="1s" />
+      <FloatingGrid    size={120} bottom="5%" right="5%" opacity={0.08} delay="2s" />
+
+      <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <p className="section-label">Introduction</p>
         <h2 className="section-title">Overview.</h2>
 
@@ -133,9 +91,7 @@ export default function About() {
           gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
           gap: '20px',
         }}>
-          {categories.map((cat, i) => (
-            <CategoryCard key={i} cat={cat} />
-          ))}
+          {categories.map((cat, i) => <CategoryCard key={i} cat={cat} />)}
         </div>
       </div>
     </section>

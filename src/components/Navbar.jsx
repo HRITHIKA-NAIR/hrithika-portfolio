@@ -6,8 +6,6 @@ const navLinks = [
   { label: 'Contact',  href: '#contact'  },
 ]
 
-// CV is in public/cv/ — imported as a plain path string, NOT as an asset
-// because we want the browser to trigger a file download, not bundle it
 const CV_PATH = '/hrithika-portfolio/cv/Hrithika Deepu Nair - ATS RESUME.pdf'
 
 export default function Navbar() {
@@ -25,19 +23,6 @@ export default function Navbar() {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const cvLinkStyle = {
-    padding: '8px 20px',
-    background: 'var(--accent)',
-    color: 'white',
-    borderRadius: '6px',
-    fontFamily: 'var(--font-body)',
-    fontSize: '0.88rem',
-    fontWeight: 500,
-    textDecoration: 'none',
-    transition: 'background 0.2s ease, transform 0.2s ease',
-    display: 'inline-block',
-  }
-
   return (
     <nav style={{
       position: 'fixed',
@@ -48,9 +33,10 @@ export default function Navbar() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      background: scrolled ? 'rgba(10,10,15,0.92)' : 'transparent',
+      // KEY CHANGE: use --nav-bg which is white-tinted in light mode
+      background: scrolled ? 'var(--nav-bg)' : 'transparent',
       backdropFilter: scrolled ? 'blur(12px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(124,58,237,0.15)' : 'none',
+      borderBottom: scrolled ? '1px solid var(--border)' : 'none',
       transition: 'all 0.35s ease',
     }}>
 
@@ -89,7 +75,18 @@ export default function Navbar() {
         <a
           href={CV_PATH}
           download="Hrithika Deepu Nair - ATS RESUME.pdf"
-          style={cvLinkStyle}
+          style={{
+            padding: '8px 20px',
+            background: 'var(--accent)',
+            color: 'white',
+            borderRadius: '6px',
+            fontFamily: 'var(--font-body)',
+            fontSize: '0.88rem',
+            fontWeight: 500,
+            textDecoration: 'none',
+            transition: 'background 0.2s ease, transform 0.2s ease',
+            display: 'inline-block',
+          }}
           onMouseEnter={e => { e.target.style.background = '#6d28d9'; e.target.style.transform = 'translateY(-1px)' }}
           onMouseLeave={e => { e.target.style.background = 'var(--accent)'; e.target.style.transform = 'translateY(0)' }}
         >
@@ -116,7 +113,7 @@ export default function Navbar() {
         <div style={{
           position: 'absolute',
           top: '68px', left: 0, right: 0,
-          background: 'rgba(12,12,20,0.98)',
+          background: 'var(--nav-bg)',
           backdropFilter: 'blur(16px)',
           borderBottom: '1px solid var(--border)',
           padding: '24px 5%',
